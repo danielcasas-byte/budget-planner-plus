@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 260 20% 98%;
+    --foreground: 262 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 262 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 262 30% 15%;
+
+    --primary: 262 38% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 262 38% 59%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 260 15% 94%;
+    --muted-foreground: 262 15% 50%;
+
+    --accent: 262 30% 95%;
+    --accent-foreground: 262 38% 40%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 15% 90%;
+    --input: 260 15% 90%;
+    --ring: 262 38% 40%;
+
+    --radius: 0.75rem;
+
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+    --tight: 0 72% 51%;
+    --tight-foreground: 0 0% 100%;
+
+    --shadow-card: 0 2px 8px rgba(91, 63, 140, 0.08);
+    --shadow-card-hover: 0 4px 16px rgba(91, 63, 140, 0.14);
+    --shadow-button: 0 2px 12px rgba(91, 63, 140, 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 262 38% 40%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 260 15% 94%;
+    --sidebar-accent-foreground: 262 38% 40%;
+    --sidebar-border: 260 15% 90%;
+    --sidebar-ring: 262 38% 40%;
+  }
+
+  .dark {
+    --background: 262 30% 8%;
+    --foreground: 260 15% 94%;
+    --card: 262 30% 12%;
+    --card-foreground: 260 15% 94%;
+    --popover: 262 30% 12%;
+    --popover-foreground: 260 15% 94%;
+    --primary: 262 50% 65%;
+    --primary-foreground: 262 30% 8%;
+    --secondary: 262 38% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 262 20% 18%;
+    --muted-foreground: 260 15% 60%;
+    --accent: 262 25% 20%;
+    --accent-foreground: 262 50% 65%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 262 20% 20%;
+    --input: 262 20% 20%;
+    --ring: 262 50% 65%;
+    --sidebar-background: 262 30% 8%;
+    --sidebar-foreground: 260 15% 94%;
+    --sidebar-primary: 262 50% 65%;
+    --sidebar-primary-foreground: 262 30% 8%;
+    --sidebar-accent: 262 25% 20%;
+    --sidebar-accent-foreground: 262 50% 65%;
+    --sidebar-border: 262 20% 20%;
+    --sidebar-ring: 262 50% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply bg-card rounded-xl shadow-card;
+  }
+
+  .card-elevated:hover {
+    @apply shadow-card-hover;
+  }
+
+  .pill-payday {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-success text-success-foreground;
+  }
+
+  .pill-installment {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary text-primary-foreground;
+  }
+
+  .badge-great {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-success/15 text-success;
+  }
+
+  .badge-tight {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-warning/15 text-warning;
+  }
+
+  .status-green {
+    @apply bg-success/10 border-success/20;
+  }
+
+  .status-yellow {
+    @apply bg-warning/10 border-warning/20;
+  }
+
+  .status-red {
+    @apply bg-tight/10 border-tight/20;
+  }
+
+  .app-container {
+    @apply w-full max-w-[430px] mx-auto min-h-screen;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+}
